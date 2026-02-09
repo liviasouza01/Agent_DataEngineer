@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "data-engineering-agent"
+version = "0.1.0"
+description = "Data Engineering Agent for BigQuery and Dataform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-adk>=1.23.0",
+    "google-cloud-dataform>=0.4.0",
+    "google-cloud-bigquery>=3.11.4",
+    "ruff>=0.1.0",
+    "python-terraform>=0.10.1",
+    "streamlit>=1.31.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["agent"]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.1.0",
+    "pylint>=3.0.0",
+    "mypy>=1.8.0",
+    "python-dotenv>=1.0.0",
+]
